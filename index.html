@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  background:linear-gradient(135deg,#ff9aa2,#fecfef,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.container{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  background:rgba(255,255,255,0.75);   /* less transparent */
+  backdrop-filter: blur(25px);
+  padding:50px 70px;
+  border-radius:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.18);
+  max-width:520px;
+}
+h1{
+  font-family: 'Great Vibes', cursive;
+  font-size: 64px;
+  color:#d81b60;
+  margin-bottom:10px;
+  letter-spacing:2px;
+  text-shadow:0 8px 25px rgba(216,27,96,0.35);
+}
+#message{
+  font-family:'Poppins', sans-serif;
+  font-size:20px;
+  color:#444;
+  margin-top:18px;
+  letter-spacing:0.5px;
+  font-weight:400;
+}
+img{
+  width:200px;
+  height:200px;
+  object-fit:cover;
+  border-radius:20px;
+  margin-top:10px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+button{
+  padding:14px 36px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+  font-weight:600;
+  transition:all .3s ease;
+}
+#yesBtn{
+  background:linear-gradient(45deg,#ff1744,#ff5c8a);
+  color:#ffffff;
+  box-shadow:0 12px 30px rgba(255,23,68,0.45);
+  text-shadow:0 2px 6px rgba(0,0,0,0.25);
+}
+#yesBtn:hover{
+  transform:translateY(-3px) scale(1.03);
+}
+#noBtn:hover{
+  transform:translateY(-3px) scale(1.03);
+}
+#noBtn{
+  background:#fff;
+  color:#ff2e63;
+  border:2px solid rgba(255,46,99,0.25);
+  box-shadow:0 8px 20px rgba(255,46,99,0.25);
+}
+.emoji{
+  position:fixed;
+  bottom:-40px;
+  font-size:18px;
+  opacity:0.35;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  0%{ transform:translateY(0) translateX(0); }
+  50%{ transform:translateY(-50vh) translateX(20px); }
+  100%{ transform:translateY(-110vh) translateX(-20px); }
+}
+canvas{
+  position:fixed !important;
+  top:0;
+  left:0;
+  z-index:0 !important;
+  pointer-events:none;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="container" id="card">
+  <h1>💖 Will You Be My Valentine? 💖</h1>
+
+  <img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+  <div id="message">This question means a lot to me 💖</div>
+
+  <div>
+    <button id="yesBtn">💘 Yes</button>
+    <button id="noBtn">💔 No</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const gif = document.getElementById("gif");
+
+let step = 0;
+
+const steps = [
+{
+  title:"Please think again! 🤨",
+  sub:"itni jaldi nahi mat bolo 😅",
+  gif:"https://media.giphy.com/media/l378giAZgxPw3eO52/giphy.gif"
+},
+{
+  title:"Ek aur baar Soch lo! 😠",
+  sub:"kyu aisa kar rahi ho 😔",
+  gif:"https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif"
+},
+{
+  title:"Baby Man jao na! Kitna bhav khaogi 😭",
+  sub:"bhut glt baat hai yaar 😭",
+  gif:"https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif"
+},
+{
+  title:"Don't break my heart 💔",
+  sub:"Dil sach me toot jayega 🥺💔",
+  gif:"https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif"
+},
+{
+  title:"Acha baba last time puch raha hu 🥺",
+  sub:"ab toh haan bol do na ❤️",
+  gif:"https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif"
+}
+];
+
+noBtn.addEventListener("click", () => {
+
+  if(step < steps.length){
+    // Update heading
+    document.querySelector("h1").innerText = steps[step].title;
+
+    // Update sub message
+    message.innerText = steps[step].sub;
+
+    // Update gif
+    gif.src = steps[step].gif;
+
+    step++;
+  }
+
+  // After last step, NO starts running away
+  if(step >= steps.length){
+    noBtn.addEventListener("mouseover", moveButton);
+  }
+});
+
+function moveButton(){
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random()*80 + "%";
+  noBtn.style.top = Math.random()*80 + "%";
+}
+
+function partyConfetti() {
+
+  const duration = 10 * 1000;
+  const end = Date.now() + duration;
+
+  (function frame() {
+
+    confetti({
+      particleCount: 12,          // more pieces
+      startVelocity: 45,         // strong throw
+      spread: 120,               // wide spread
+      ticks: 300,                // fall longer
+      gravity: 1.1,              // fall till bottom
+      origin: {
+        x: Math.random(),
+        y: 0                     // from top
+      },
+      colors: [
+        '#ff4d6d', '#ff85a1', '#ffd6e0',
+        '#ffffff', '#ff758f', '#f72585'
+      ],
+      scalar: 1.2,               // bigger size
+      drift: (Math.random() - 0.5) * 3
+    });
+
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
+
+  })();
+}
+
+
+
+// YES button final screen
+yesBtn.addEventListener("click", () => {
+
+  const card = document.getElementById("card");
+
+  card.innerHTML = `
+  <h1>Yayyyyy!!! ❤️😍</h1>
+
+  <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+  <div id="message">
+    Hehehehe, I knew it! you will say yes 😘
+  </div>
+`;
+
+  partyConfetti();
+});
+
+
+
+// Floating emojis (same as yours)
+const emojis = ["🎈", "💕", "💘", "🎀", "🧸"];
+
+function createFloatingEmojis(){
+  const count = 22; // less = elegant
+
+  for(let i=0;i<count;i++){
+    let e = document.createElement("div");
+    e.classList.add("emoji");
+    e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+    // evenly spread across width
+    e.style.left = (i * (100 / count)) + "vw";
+
+    // different speeds
+    e.style.animationDuration = (Math.random()*6 + 10) + "s";
+
+    // delay start for natural look
+    e.style.animationDelay = (Math.random()*8) + "s";
+
+    document.body.appendChild(e);
+  }
+}
+
+createFloatingEmojis();
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
